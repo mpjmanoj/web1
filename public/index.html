@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Crawler GUI</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Ionicons for icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <ion-icon name="globe-outline"></ion-icon>
+                <h1>Web Crawler GUI</h1>
+            </div>
+            <p class="subtitle">Search, Scrape, and Export Data to Excel</p>
+        </header>
+
+        <main>
+            <section class="search-section">
+                <div class="search-box">
+                    <ion-icon name="search-outline" class="search-icon"></ion-icon>
+                    <input type="text" id="searchQuery"
+                        placeholder="Enter your search query (e.g., 'Latest AI News')..." autocomplete="off">
+                    <button id="crawlBtn">
+                        <span class="btn-text">Start Crawl</span>
+                        <div class="spinner hidden"></div>
+                    </button>
+                </div>
+            </section>
+
+            <section id="statusSection" class="status-section hidden">
+                <div class="status-card">
+                    <div class="status-header">
+                        <h3>Crawl Progress</h3>
+                        <span id="statusBadge" class="badge">Initializing</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div id="progressBarFill" class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <span id="progressText">0%</span>
+                    </div>
+                    <p id="statusMessage" class="status-message">Starting crawler...</p>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-label">Total Links</span>
+                            <span id="totalLinks" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Processed</span>
+                            <span id="processedLinks" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Results Found</span>
+                            <span id="resultsCount" class="stat-value">0</span>
+                        </div>
+                    </div>
+                    <button id="viewResultsBtn" class="btn-secondary" style="margin-top: 1rem; width: 100%;" disabled>
+                        <ion-icon name="eye-outline"></ion-icon>
+                        View Results
+                    </button>
+                    <button id="stopBtn" class="btn-secondary"
+                        style="margin-top: 0.5rem; width: 100%; background-color: #EF4444; color: white; display: none;">
+                        <ion-icon name="stop-circle-outline"></ion-icon>
+                        Stop Crawl
+                    </button>
+                </div>
+            </section>
+
+            <section id="resultsSection" class="results-section hidden">
+                <div class="results-header">
+                    <h2>Results</h2>
+                    <div class="actions">
+                        <button id="exportBtn" class="btn-secondary" disabled>
+                            <ion-icon name="download-outline"></ion-icon>
+                            Export to Excel
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="resultsTable">
+                        <thead>
+                            <tr>
+                                <th style="width: 50px">#</th>
+                                <th>Title</th>
+                                <th>URL</th>
+                                <th>Snippet</th>
+                                <th style="width: 100px">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsBody">
+                            <!-- Results will be injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Powered by Crawlee & Express</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
